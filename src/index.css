@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void-950 font-grotesk text-white antialiased;
+    /* Ambient protocol glow, painted behind everything. */
+    background-image:
+      radial-gradient(60rem 40rem at 12% -8%, rgba(139, 92, 246, 0.18), transparent 60%),
+      radial-gradient(50rem 34rem at 92% 4%, rgba(77, 240, 255, 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  /* Kill the native number spinner — the amount field owns its own affordances. */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-flux-cyan/80 ring-offset-2 ring-offset-void-950;
+  }
+
+  ::selection {
+    @apply bg-flux-cyan/30 text-white;
+  }
+}
+
+@layer components {
+  /* The core glass surface used by the swap card and every stat panel. */
+  .glass {
+    @apply rounded-3xl border border-white/10 bg-white/[0.04] shadow-glass backdrop-blur-2xl;
+  }
+
+  .glass-inset {
+    @apply rounded-2xl border border-white/10 bg-white/[0.03];
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Slim scrollbar for the currency listbox. */
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+  .scroll-slim::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
